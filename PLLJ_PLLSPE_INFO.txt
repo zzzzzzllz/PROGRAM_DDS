@@ -1,0 +1,5 @@
+PLL_Name	pll_50_to_100_stub:u_pll|pll_50_to_100_ip:u_pll_50_to_100_ip|altpll:altpll_component|pll_50_to_100_ip_altpll:auto_generated|pll1
+PLLJITTER	30
+PLLSPEmax	84
+PLLSPEmin	-53
+

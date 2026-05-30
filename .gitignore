@@ -1,0 +1,39 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Quartus generated databases and reports
+/db/
+/incremental_db/
+/output_files/
+/simulation/modelsim/
+*.qws
+*.qmsg
+*.smsg
+*.rpt
+*.summary
+*.sof
+*.pof
+*.jdi
+*.pin
+*.done
+
+# Keil generated output and user-local settings
+mcu/dds_first_loop/Output/
+mcu/dds_first_loop/Project/*.uvguix.*
+mcu/dds_first_loop/Project/*.uvoptx
+mcu/dds_first_loop/Project/JLinkSettings.ini
+
+# Keep only the TI SDK subset referenced by the Keil project.
+mcu/dds_first_loop/Source/*
+!mcu/dds_first_loop/Source/ti/
+mcu/dds_first_loop/Source/ti/*
+!mcu/dds_first_loop/Source/ti/devices/
+!mcu/dds_first_loop/Source/ti/driverlib/
+!mcu/dds_first_loop/Source/third_party/
+mcu/dds_first_loop/Source/third_party/*
+!mcu/dds_first_loop/Source/third_party/CMSIS/
+mcu/dds_first_loop/Source/third_party/CMSIS/*
+!mcu/dds_first_loop/Source/third_party/CMSIS/Core/
+mcu/dds_first_loop/Source/third_party/CMSIS/Core/*
+!mcu/dds_first_loop/Source/third_party/CMSIS/Core/Include/
