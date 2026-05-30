@@ -59,6 +59,8 @@ set_global_assignment -name VERILOG_FILE fpga/rtl/pll_50_to_100_stub.v
 set_global_assignment -name VERILOG_FILE fpga/rtl/dds_core.v
 set_global_assignment -name VERILOG_FILE fpga/rtl/dac904_parallel_out.v
 set_global_assignment -name VERILOG_FILE fpga/rtl/ctrl_regs.v
+set_global_assignment -name VERILOG_FILE fpga/rtl/baseband_gen.v
+set_global_assignment -name VERILOG_FILE fpga/rtl/dds_modulator.v
 set_global_assignment -name QIP_FILE fpga/ip/pll_50_to_100_ip/pll_50_to_100_ip.qip
 set_global_assignment -name SDC_FILE top_dds.sdc
 set_global_assignment -name STRATIX_DEVICE_IO_STANDARD "3.3-V LVTTL"

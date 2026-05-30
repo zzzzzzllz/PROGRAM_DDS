@@ -80,16 +80,46 @@ Board-specific work still required:
 
 ## Expected UART Register Sequence
 
-For each sine update, MCU sends five 6-byte frames:
+For each full-function update, MCU sends ten 6-byte frames:
 
-1. `MODE = SINE`
-2. `FTW_LOW24`
-3. `FTW_HIGH8`
+1. `MODE`
+2. `CH1_FTW_LOW24`
+3. `CH1_FTW_HIGH8`
 4. `AMP = 0x3FFF`
-5. `COMMIT = 1`
+5. `AM_DEPTH`
+6. `FM_DEV_SEL`
+7. `CH2_FTW_LOW24`
+8. `CH2_FTW_HIGH8`
+9. `BASEBAND_ENABLE`
+10. `COMMIT = 1`
 
 Frame format:
 
 ```text
 [ADDR][DATA0][DATA1][DATA2][0xFF][0xFF]
 ```
+
+## Full-Function Register Map
+
+```text
+0x01 MODE              0=SINE, 1=AM, 2=FM, 3=ASK, 4=PSK, 5=CH2
+0x02 CH1_FTW_LOW24
+0x03 CH1_FTW_HIGH8
+0x04 AMP               14-bit DAC amplitude, default 0x3FFF
+0x05 AM_DEPTH          10..100 percent
+0x06 FM_DEV_SEL        0=5kHz, 1=10kHz
+0x07 CH2_FTW_LOW24
+0x08 CH2_FTW_HIGH8
+0x09 BASEBAND_ENABLE   0=hold carrier behavior, 1=10kbps baseband enabled
+0x0F COMMIT            write 1 to atomically activate pending values
+```
+
+MCU sends all registers on every update and writes `COMMIT` last. FPGA keeps pending values separate from active values, so partial UART updates should not change the waveform.
+
+## Mode Bring-Up Notes
+
+- SINE: verify the existing acceptance list first: 100Hz, 200Hz, 1kHz, 10.1kHz, 100kHz, 1MHz, 1.001MHz, 10MHz.
+- AM: verify 1MHz/100%, 5.5MHz/50%, and 10MHz/10%. If timing fails in Quartus, pipeline `dds_modulator`.
+- FM: verify 100kHz/10kHz deviation, 1.5MHz/5kHz deviation, and 10MHz/5kHz deviation.
+- ASK/PSK: carrier defaults to 100kHz and baseband is generated in FPGA at 10kbps.
+- CH2: the logic and register path are present. If only one DAC is wired, `MODE=CH2` routes CH2 to the primary DAC as a single-DAC fallback; true Lissajous output still requires a second physical output path and pin assignment.

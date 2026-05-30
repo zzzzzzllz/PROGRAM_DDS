@@ -34,6 +34,8 @@ static key_event_t key_scan_once(void)
 
 static void handle_key(key_event_t key)
 {
+    dds_config_t config;
+
     if (key >= KEY_0 && key <= KEY_9) {
         ui_state_digit(&g_ui, (uint8_t)(key - KEY_0));
         return;
@@ -41,9 +43,8 @@ static void handle_key(key_event_t key)
 
     switch (key) {
     case KEY_A: {
-        uint32_t freq = ui_state_current_freq(&g_ui);
-        uint32_t ftw = dds_ftw_from_hz(freq);
-        if (fpga_uart_send_sine(ftw)) {
+        ui_state_to_config(&g_ui, &config);
+        if (fpga_uart_send_config(&config)) {
             ui_state_mark_sent(&g_ui);
         } else {
             ui_state_mark_send_error(&g_ui);
@@ -60,10 +61,10 @@ static void handle_key(key_event_t key)
         ui_state_step(&g_ui, -100);
         break;
     case KEY_HASH:
-        ui_state_shortcut_next(&g_ui);
+        ui_state_toggle_option(&g_ui);
         break;
     case KEY_STAR:
-        ui_state_home(&g_ui);
+        ui_state_cycle_mode(&g_ui);
         break;
     default:
         break;
@@ -72,12 +73,15 @@ static void handle_key(key_event_t key)
 
 int main(void)
 {
+    dds_config_t config;
+
     SYSCFG_DL_init();
     board_uart_init();
     delay_ms(500);
-    fpga_uart_send_sine(dds_ftw_from_hz(200));
 
     ui_state_init(&g_ui);
+    ui_state_to_config(&g_ui, &config);
+    fpga_uart_send_config(&config);
     oled_view_init();
     oled_view_render(&g_ui);
 

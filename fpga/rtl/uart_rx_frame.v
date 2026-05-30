@@ -47,6 +47,11 @@ module uart_rx_frame #(
                 8'h02,
                 8'h03,
                 8'h04,
+                8'h05,
+                8'h06,
+                8'h07,
+                8'h08,
+                8'h09,
                 8'h0F: is_valid_addr = 1'b1;
                 default: is_valid_addr = 1'b0;
             endcase
