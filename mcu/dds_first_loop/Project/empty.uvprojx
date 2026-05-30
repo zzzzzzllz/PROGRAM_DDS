@@ -340,7 +340,7 @@
               <MiscControls></MiscControls>
               <Define>__MSPM0G3519__</Define>
               <Undefine></Undefine>
-              <IncludePath>..\BSP;..\Source;..\Source\third_party\CMSIS\Core\Include;..\User;..\BSP\delay</IncludePath>
+              <IncludePath>..\BSP;..\Source;..\Source\third_party\CMSIS\Core\Include;..\User;..\BSP\delay;..\BSP\OLED</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -398,6 +398,26 @@
               <FileName>delay.h</FileName>
               <FileType>5</FileType>
               <FilePath>..\BSP\delay\delay.h</FilePath>
+            </File>
+            <File>
+              <FileName>spi0_oled.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\BSP\OLED\spi0_oled.c</FilePath>
+            </File>
+            <File>
+              <FileName>spi0_oled.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\BSP\OLED\spi0_oled.h</FilePath>
+            </File>
+            <File>
+              <FileName>spi0_oledfont.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\BSP\OLED\spi0_oledfont.h</FilePath>
+            </File>
+            <File>
+              <FileName>oledfont_bmp.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\BSP\OLED\oledfont_bmp.h</FilePath>
             </File>
           </Files>
         </Group>

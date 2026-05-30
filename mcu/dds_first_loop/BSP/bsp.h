@@ -16,6 +16,7 @@
 #define u32 unsigned int
 /******************用户自定义头文件*********/
 #include "delay.h"
+#include "spi0_oled.h"
 /*******************************************/
 
 #endif

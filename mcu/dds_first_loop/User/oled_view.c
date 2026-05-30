@@ -1,6 +1,7 @@
 #include "oled_view.h"
 
 #include <stdio.h>
+#include "spi0_oled.h"
 
 static char g_line0[24];
 static char g_line1[24];
@@ -11,6 +12,8 @@ void oled_view_init(void)
     g_line0[0] = '\0';
     g_line1[0] = '\0';
     g_line2[0] = '\0';
+    OLED_Init();
+    OLED_Clear();
 }
 
 void oled_view_render(const ui_state_t *state)
@@ -60,11 +63,11 @@ void oled_view_render(const ui_state_t *state)
     }
 
     /*
-     * Board OLED driver names are not enabled in the copied empty project yet.
-     * Replace this adapter body with clear/draw/update calls after OLED pins and
-     * driver files are confirmed.
+     * The referenced SSD1306 driver uses page coordinates, so rows are 0, 2,
+     * and 4 for three 16-pixel text lines.
      */
-    (void)g_line0;
-    (void)g_line1;
-    (void)g_line2;
+    OLED_Clear();
+    OLED_ShowString(0, 0, (u8 *)g_line0);
+    OLED_ShowString(0, 2, (u8 *)g_line1);
+    OLED_ShowString(0, 4, (u8 *)g_line2);
 }

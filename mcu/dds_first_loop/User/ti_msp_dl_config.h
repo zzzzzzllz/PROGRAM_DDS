@@ -100,6 +100,57 @@ extern "C" {
 #define UART_0_FBRD_40_MHZ_115200_BAUD                                      (45)
 
 
+/* Defines for SPI_0 */
+#define SPI_0_INST                                                         SPI0
+#define SPI_0_INST_IRQHandler                                   SPI0_IRQHandler
+#define SPI_0_INST_INT_IRQN                                       SPI0_INT_IRQn
+#define GPIO_SPI_0_PICO_PORT                                              GPIOB
+#define GPIO_SPI_0_PICO_PIN                                       DL_GPIO_PIN_2
+#define GPIO_SPI_0_IOMUX_PICO                                   (IOMUX_PINCM15)
+#define GPIO_SPI_0_IOMUX_PICO_FUNC                   IOMUX_PINCM15_PF_SPI0_PICO
+#define GPIO_SPI_0_SCLK_PORT                                              GPIOB
+#define GPIO_SPI_0_SCLK_PIN                                       DL_GPIO_PIN_3
+#define GPIO_SPI_0_IOMUX_SCLK                                   (IOMUX_PINCM16)
+#define GPIO_SPI_0_IOMUX_SCLK_FUNC                   IOMUX_PINCM16_PF_SPI0_SCLK
+
+/* Defines for RES: GPIOB.23 with pinCMx 51 on package pin 70 */
+#define OLED_RES_PORT                                                    (GPIOB)
+#define OLED_RES_PIN                                            (DL_GPIO_PIN_23)
+#define OLED_RES_IOMUX                                           (IOMUX_PINCM51)
+/* Defines for DC: GPIOC.8 with pinCMx 86 on package pin 65 */
+#define OLED_DC_PORT                                                     (GPIOC)
+#define OLED_DC_PIN                                              (DL_GPIO_PIN_8)
+#define OLED_DC_IOMUX                                            (IOMUX_PINCM86)
+/* Defines for CS: GPIOC.9 with pinCMx 87 on package pin 66 */
+#define OLED_CS_PORT                                                     (GPIOC)
+#define OLED_CS_PIN                                              (DL_GPIO_PIN_9)
+#define OLED_CS_IOMUX                                            (IOMUX_PINCM87)
+
+/* Port definition for Pin Group Keyboard */
+#define Keyboard_PORT                                                    (GPIOB)
+#define Keyboard_H1_PIN                                          (DL_GPIO_PIN_6)
+#define Keyboard_H1_IOMUX                                        (IOMUX_PINCM23)
+#define Keyboard_H2_PIN                                          (DL_GPIO_PIN_7)
+#define Keyboard_H2_IOMUX                                        (IOMUX_PINCM24)
+#define Keyboard_H3_PIN                                          (DL_GPIO_PIN_8)
+#define Keyboard_H3_IOMUX                                        (IOMUX_PINCM25)
+#define Keyboard_H4_PIN                                          (DL_GPIO_PIN_9)
+#define Keyboard_H4_IOMUX                                        (IOMUX_PINCM26)
+#define Keyboard_INT_IRQN                                       (GPIOB_INT_IRQn)
+#define Keyboard_INT_IIDX                       (DL_INTERRUPT_GROUP1_IIDX_GPIOB)
+#define Keyboard_V1_IIDX                                    (DL_GPIO_IIDX_DIO20)
+#define Keyboard_V1_PIN                                         (DL_GPIO_PIN_20)
+#define Keyboard_V1_IOMUX                                        (IOMUX_PINCM48)
+#define Keyboard_V2_IIDX                                    (DL_GPIO_IIDX_DIO24)
+#define Keyboard_V2_PIN                                         (DL_GPIO_PIN_24)
+#define Keyboard_V2_IOMUX                                        (IOMUX_PINCM52)
+#define Keyboard_V3_IIDX                                    (DL_GPIO_IIDX_DIO25)
+#define Keyboard_V3_PIN                                         (DL_GPIO_PIN_25)
+#define Keyboard_V3_IOMUX                                        (IOMUX_PINCM56)
+#define Keyboard_V4_IIDX                                    (DL_GPIO_IIDX_DIO27)
+#define Keyboard_V4_PIN                                         (DL_GPIO_PIN_27)
+#define Keyboard_V4_IOMUX                                        (IOMUX_PINCM58)
+
 
 
 /* Defines for TRNG */
@@ -119,6 +170,7 @@ void SYSCFG_DL_initPower(void);
 void SYSCFG_DL_GPIO_init(void);
 void SYSCFG_DL_SYSCTL_init(void);
 void SYSCFG_DL_UART_0_init(void);
+void SYSCFG_DL_SPI_0_init(void);
 void SYSCFG_DL_TRNG_init(void);
 
 bool SYSCFG_DL_saveConfiguration(void);

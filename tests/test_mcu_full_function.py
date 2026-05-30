@@ -87,6 +87,54 @@ class McuFullFunctionTest(unittest.TestCase):
         self.assertIn("ui_state_cycle_mode", source)
         self.assertIn("ui_state_toggle_option", source)
 
+    def test_main_scans_reference_keyboard_matrix(self):
+        source = (USER / "main.c").read_text(encoding="utf-8")
+
+        for name in (
+            "Keyboard_H1_PIN",
+            "Keyboard_H2_PIN",
+            "Keyboard_H3_PIN",
+            "Keyboard_H4_PIN",
+            "Keyboard_V1_PIN",
+            "Keyboard_V2_PIN",
+            "Keyboard_V3_PIN",
+            "Keyboard_V4_PIN",
+            "DL_GPIO_clearPins",
+            "DL_GPIO_readPins",
+            "key_char_to_event",
+        ):
+            self.assertIn(name, source)
+        self.assertNotIn("return KEY_NONE;\n}", source)
+
+    def test_oled_driver_is_connected_to_view_and_project(self):
+        bsp = (PROJECT_ROOT / "mcu" / "dds_first_loop" / "BSP" / "bsp.h").read_text(encoding="utf-8")
+        view = (USER / "oled_view.c").read_text(encoding="utf-8")
+        project = (PROJECT_ROOT / "mcu" / "dds_first_loop" / "Project" / "empty.uvprojx").read_text(encoding="utf-8")
+
+        self.assertIn("spi0_oled.h", bsp)
+        self.assertIn("OLED_Init()", view)
+        self.assertIn("OLED_Clear()", view)
+        self.assertIn("OLED_ShowString", view)
+        self.assertIn("spi0_oled.c", project)
+        self.assertIn("..\\BSP\\OLED", project)
+
+    def test_syscfg_declares_keyboard_oled_and_spi(self):
+        syscfg = (USER / "config.syscfg").read_text(encoding="utf-8")
+        header = (USER / "ti_msp_dl_config.h").read_text(encoding="utf-8")
+
+        for text in (
+            'GPIO1.$name                         = "OLED"',
+            'GPIO2.$name                              = "Keyboard"',
+            'SPI1.$name                      = "SPI_0"',
+            'GPIO2.associatedPins[0].pin.$assign      = "PB6"',
+            'GPIO2.associatedPins[4].pin.$assign      = "PB20"',
+            'SPI1.peripheral.sclkPin.$assign = "PB3"',
+            'SPI1.peripheral.mosiPin.$assign = "PB2"',
+        ):
+            self.assertIn(text, syscfg)
+        for name in ("OLED_RES_PIN", "OLED_DC_PIN", "OLED_CS_PIN", "SPI_0_INST", "Keyboard_H1_PIN", "Keyboard_V4_PIN"):
+            self.assertIn(name, header)
+
 
 if __name__ == "__main__":
     unittest.main()
