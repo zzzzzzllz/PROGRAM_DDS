@@ -1,0 +1,12 @@
+<?xml version="1.0" ?>
+<LOG_ROOT>
+	<PROJECT NAME="dds_mcu_text_fpga">
+		<CBX_INST_ENTRY INSTANCE_NAME="|top_dds|dds_modulator:u_modulator|lpm_mult:Mult1" CBX_FILE_NAME="mult_26t.tdf"/>
+		<CBX_INST_ENTRY INSTANCE_NAME="|top_dds|pll_50_to_100_stub:u_pll|pll_50_to_100_ip:u_pll_50_to_100_ip|altpll:altpll_component" CBX_FILE_NAME="pll_50_to_100_ip_altpll.v"/>
+		<CBX_INST_ENTRY INSTANCE_NAME="|top_dds|dds_core:u_ch1_dds|sine_rom_4096x14:u_sine_rom|altsyncram:altsyncram_component" CBX_FILE_NAME="altsyncram_7hc1.tdf"/>
+		<CBX_INST_ENTRY INSTANCE_NAME="|top_dds|dds_modulator:u_modulator|lpm_divide:Div0" CBX_FILE_NAME="lpm_divide_82p.tdf"/>
+		<CBX_INST_ENTRY INSTANCE_NAME="|top_dds|dds_modulator:u_modulator|lpm_mult:Mult0" CBX_FILE_NAME="mult_16t.tdf"/>
+		<CBX_INST_ENTRY INSTANCE_NAME="|top_dds|dds_modulator:u_modulator|lpm_mult:Mult2" CBX_FILE_NAME="mult_66t.tdf"/>
+		<CBX_INST_ENTRY INSTANCE_NAME="|top_dds|dds_modulator:u_modulator|sine_rom_4096x14:u_mod_sine_rom|altsyncram:altsyncram_component" CBX_FILE_NAME="altsyncram_7hc1.tdf"/>
+	</PROJECT>
+</LOG_ROOT>
